@@ -1,24 +1,24 @@
 # Bug review
 
-Analisi del progetto `Latest tirocinio/tirocinio1throwaway` importato nel repo `Human-Machine-Interface`.
+Analysis of the `Latest tirocinio/tirocinio1throwaway` project imported into the `Human-Machine-Interface` repository.
 
-## Bug e rischi principali
+## Main bugs and risks
 
-- `CreateTable.createTable` riceve `jdbc:mysql://localhost:3306/tirocinio_db` ma prova anche a creare `tirocinio_db`. Se il database non esiste, la connessione fallisce prima di poter eseguire `CREATE DATABASE`.
-- `CreateTable.createTable` fa `DROP TABLE IF EXISTS` a ogni avvio: l'app cancella lo storico delle misurazioni prima di visualizzarlo.
-- `HelloApplication` contiene password MySQL hardcoded (`root` / `1711`), quindi il progetto dipende dalla macchina locale ed espone credenziali nel repository.
-- `Tirocinio1Controller`, `Tirocinio2Controller` e `Tirocinio3Controller` leggono tutte le righe una sola volta in `initialize()`. Dopo l'avvio la UI non segue i nuovi dati inseriti da `InsertData`.
-- `HelloController` non sembra collegato agli FXML correnti e contiene una query su `machine_value`, tabella non creata dallo schema. Inoltre assegna velocita e temperatura ai gauge invertiti.
-- `RetrieveData` legge `rilevazioni`, tabella non creata dal progetto.
-- `InsertData` crea tre thread manuali che sottomettono job ogni secondo a un pool statico. Se Modbus o MySQL rallentano, la coda puo accumulare letture vecchie.
-- `InsertData.stopInsertingData()` chiude l'executor statico, ma un successivo `insertData()` non lo ricrea.
-- La configurazione `javafx-maven-plugin` imposta un `--module-path` verso `${java.home}/lib/javafx-packager.jar`, che non e un module path JavaFX valido.
+- `CreateTable.createTable` receives `jdbc:mysql://localhost:3306/tirocinio_db`, but it also tries to create `tirocinio_db`. If the database does not already exist, the connection fails before `CREATE DATABASE` can run.
+- `CreateTable.createTable` runs `DROP TABLE IF EXISTS` on every startup: the application deletes historical measurements before displaying them.
+- `HelloApplication` contains hardcoded MySQL credentials (`root` / `1711`), so the project depends on one local machine and exposes credentials in the repository.
+- `Tirocinio1Controller`, `Tirocinio2Controller`, and `Tirocinio3Controller` read all rows only once in `initialize()`. After startup, the UI does not follow new records inserted by `InsertData`.
+- `HelloController` does not appear to be connected to the current FXML files and contains a query against `machine_value`, a table that is not created by the schema. It also assigns speed and temperature to the wrong gauges.
+- `RetrieveData` reads from `rilevazioni`, a table that is not created by the project.
+- `InsertData` creates three manual threads that submit jobs every second to a static executor pool. If Modbus or MySQL slows down, the queue can accumulate stale reads.
+- `InsertData.stopInsertingData()` shuts down the static executor, but a later `insertData()` call does not recreate it.
+- The `javafx-maven-plugin` configuration sets a `--module-path` pointing to `${java.home}/lib/javafx-packager.jar`, which is not a valid JavaFX module path.
 
-## Verifica eseguita
+## Verification performed
 
-- `bash ./mvnw -q test` passa nella copia estratta dallo ZIP.
-- Non ci sono test applicativi: la build controlla solo la compilazione, non database, Modbus o aggiornamento UI.
+- `bash ./mvnw -q test` passes in the copy extracted from the ZIP archive.
+- There are no application-level tests: the build only checks compilation, not the database, Modbus, or UI refresh behavior.
 
-## Nota sul contenuto importato
+## Note on imported content
 
-Nel file ZIP era presente anche `pyModSlave`, una build Windows con DLL/runtime PyQt. Non e stata inclusa nel commit sorgente per evitare di trasformare il repository in un dump binario; va documentata o distribuita separatamente come simulatore Modbus.
+The ZIP file also included `pyModSlave`, a Windows build with DLL/PyQt runtime files. It was not included in the source commit to avoid turning the repository into a binary dump; it should be documented or distributed separately as a Modbus simulator.
