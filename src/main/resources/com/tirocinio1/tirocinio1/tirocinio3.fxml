@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import eu.hansolo.medusa.Gauge?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane minHeight="500.0" minWidth="750.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tirocinio1.tirocinio1.Tirocinio3Controller">
+        <children>
+            <HBox>
+                <children>
+                    <VBox fx:id="vbvalue" minHeight="500.0" minWidth="400.0" prefHeight="200.0" prefWidth="100.0">
+                        <children>
+                            <VBox alignment="CENTER" spacing="40.0">
+                                <children>
+                                    <StackPane fx:id="velsp">
+                                        <children>
+                                            <VBox fx:id="vup" maxHeight="160.0" maxWidth="250.0" minHeight="180.0" minWidth="300.0" prefHeight="160.0" prefWidth="200.0">
+                                                <children>
+                                                    <HBox minHeight="90.0" minWidth="300.0" prefHeight="80.0" prefWidth="329.0" spacing="60.0">
+                                                        <children>
+                                                            <Label minHeight="80.0" minWidth="100.0" prefHeight="80.0" prefWidth="100.0" text="PV">
+                                                                <font>
+                                                                    <Font size="72.0" />
+                                                                </font>
+                                             <HBox.margin>
+                                                <Insets left="28.0" />
+                                             </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="vlbl" minHeight="80.0" minWidth="150.0" prefHeight="80.0" prefWidth="150.0" text="20">
+                                                                <font>
+                                                                    <Font size="72.0" />
+                                                                </font>
+                                                            </Label>
+                                                        </children>
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                                    </HBox>
+                                                    <HBox maxHeight="88.0" maxWidth="298.0" minHeight="88.0" minWidth="298.0" prefHeight="88.0" prefWidth="298.0" spacing="60.0" style="-fx-background-color: #00008B; -fx-background-radius: 5px;">
+                                                        <children>
+                                                            <Label minHeight="80.0" minWidth="100.0" prefHeight="80.0" prefWidth="100.0" text="SV" textFill="WHITE">
+                                                                <font>
+                                                                    <Font size="72.0" />
+                                                                </font>
+                                                                <opaqueInsets>
+                                                                    <Insets />
+                                                                </opaqueInsets>
+                                             <HBox.margin>
+                                                <Insets left="28.0" />
+                                             </HBox.margin>
+                                                            </Label>
+                                                            <Label minHeight="80.0" minWidth="150.0" prefHeight="80.0" prefWidth="150.0" text="60" textFill="WHITE">
+                                                                <font>
+                                                                    <Font size="72.0" />
+                                                                </font>
+                                                            </Label>
+                                                        </children>
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                                    </HBox>
+                                                </children>
+                                                <StackPane.margin>
+                                                    <Insets left="12.0" top="40.0" />
+                                                </StackPane.margin>
+                                            </VBox>
+                                        </children>
+                                    </StackPane>
+                                    <StackPane>
+                                        <children>
+                                            <VBox fx:id="vdown" maxHeight="160.0" maxWidth="250.0" minHeight="180.0" minWidth="300.0" prefHeight="160.0" prefWidth="250.0">
+                                                <children>
+                                                    <HBox minHeight="90.0" minWidth="300.0" spacing="60.0">
+                                                        <children>
+                                                            <Label minHeight="80.0" minWidth="100.0" text="PV">
+                                                                <font>
+                                                                    <Font size="72.0" />
+                                                                </font>
+                                             <HBox.margin>
+                                                <Insets left="28.0" />
+                                             </HBox.margin>
+                                                            </Label>
+                                                            <Label fx:id="tlbl" minHeight="80.0" minWidth="150.0" prefHeight="80.0" prefWidth="150.0" text="60">
+                                                                <font>
+                                                                    <Font size="72.0" />
+                                                                </font>
+                                                            </Label>
+                                                        </children>
+                                                    </HBox>
+                                                    <HBox maxHeight="88.0" maxWidth="298.0" minHeight="88.0" minWidth="298.0" prefHeight="88.0" prefWidth="298.0" spacing="60.0" style="-fx-background-color: #00008B; -fx-background-radius: 5px;">
+                                                        <children>
+                                                            <Label minHeight="80.0" minWidth="100.0" text="SV" textFill="WHITE">
+                                                                <font>
+                                                                    <Font size="72.0" />
+                                                                </font>
+                                             <HBox.margin>
+                                                <Insets left="28.0" />
+                                             </HBox.margin>
+                                                            </Label>
+                                                            <Label minHeight="80.0" minWidth="150.0" prefHeight="80.0" prefWidth="150.0" text="90" textFill="WHITE">
+                                                                <font>
+                                                                    <Font size="72.0" />
+                                                                </font>
+                                                            </Label>
+                                                        </children>
+                                       <VBox.margin>
+                                          <Insets />
+                                       </VBox.margin>
+                                                    </HBox>
+                                                </children>
+                                                <StackPane.margin>
+                                                    <Insets left="12.0" top="80.0" />
+                                                </StackPane.margin>
+                                            </VBox>
+                                        </children>
+                                    </StackPane>
+                                </children>
+                            </VBox>
+                        </children>
+                    </VBox>
+                    <VBox spacing="30.0">
+                        <children>
+                            <StackPane>
+                                <children>
+                                    <Gauge fx:id="gauge" maxValue="100" minValue="0" prefHeight="250.0" prefWidth="300.0" title="Velocità" unit="m/s" value="20.0" />
+                                </children>
+                            </StackPane>
+                            <StackPane layoutX="10.0" layoutY="10.0">
+                                <children>
+                                    <Gauge fx:id="gauge1" maxValue="100" minValue="0" prefHeight="250.0" prefWidth="300.0" title="Temperatura" unit="°C" value="60" />
+                                </children>
+                            </StackPane>
+                        </children>
+                    </VBox>
+                </children>
+            </HBox>
+        </children>
+    </AnchorPane>
