@@ -36,3 +36,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+._*
+
+### Local application configuration ###
+.env
+hmi-local.properties
+*.log

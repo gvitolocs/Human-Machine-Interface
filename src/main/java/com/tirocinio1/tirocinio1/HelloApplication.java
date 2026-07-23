@@ -6,54 +6,77 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class HelloApplication extends Application {
+    private static final Logger LOGGER = Logger.getLogger(HelloApplication.class.getName());
+
+    private final List<MachineController> controllers = new ArrayList<>();
 
     @Override
-    public void start(Stage stage) throws IOException {
-        // Finestra per la macchina CS879
-        FXMLLoader loader1 = new FXMLLoader(getClass().getResource("tirocinio1.fxml"));
-        Scene scene1 = new Scene(loader1.load(), 750, 530);
-        Stage stage1 = new Stage();
-        stage1.setTitle("Machine: CS879");
-        stage1.setScene(scene1);
-        stage1.setResizable(false);
-        stage1.show();
+    public void start(Stage primaryStage) throws IOException {
+        AppRuntime runtime = ApplicationServices.requireRuntime();
+        List<MachineDefinition> machines = runtime.config().machines();
 
-        // Finestra per la macchina CS880
-        FXMLLoader loader2 = new FXMLLoader(getClass().getResource("tirocinio2.fxml"));
-        Scene scene2 = new Scene(loader2.load(), 750, 530);
-        Stage stage2 = new Stage();
-        stage2.setTitle("Machine: CS880");
-        stage2.setScene(scene2);
-        stage2.setResizable(false);
-        stage2.show();
+        openMachineWindow(primaryStage, machines.get(0));
+        for (int i = 1; i < machines.size(); i++) {
+            openMachineWindow(new Stage(), machines.get(i));
+        }
+    }
 
-        // Finestra per la macchina CS881
-        FXMLLoader loader3 = new FXMLLoader(getClass().getResource("tirocinio3.fxml"));
-        Scene scene3 = new Scene(loader3.load(), 750, 530);
-        Stage stage3 = new Stage();
-        stage3.setTitle("Machine: CS881");
-        stage3.setScene(scene3);
-        stage3.setResizable(false);
-        stage3.show();
+    private void openMachineWindow(Stage stage, MachineDefinition machine) throws IOException {
+        FXMLLoader loader = new FXMLLoader(HelloApplication.class.getResource(machine.fxmlResource()));
+        Scene scene = new Scene(loader.load(), 750, 530);
+        MachineController controller = loader.getController();
+        controllers.add(controller);
+
+        stage.setTitle("Machine: " + machine.code());
+        stage.setScene(scene);
+        stage.setResizable(false);
+        stage.setOnHidden(event -> controller.stopRefreshing());
+        stage.show();
+    }
+
+    @Override
+    public void stop() {
+        controllers.forEach(MachineController::stopRefreshing);
+        ApplicationServices.shutdown();
     }
 
     public static void main(String[] args) {
-        // Parametri MySQL
-        // REVIEW: Hardcoded credentials make the app machine-specific and expose a
-        // password in Git. Prefer environment variables or a local ignored config.
-        String url = "jdbc:mysql://localhost:3306/tirocinio_db";
-        String user = "root";
-        String password = "1711";
+        try {
+            AppRuntime runtime = buildRuntime();
+            ApplicationServices.initialize(runtime);
+            runtime.monitoringService().start();
+            launch(args);
+        } catch (ConfigurationException | SQLException e) {
+            LOGGER.log(Level.SEVERE, "Application startup failed", e);
+            System.exit(1);
+        }
+    }
 
-        // 1. Creare la tabella
-        CreateTable.createTable(url, user, password);
+    private static AppRuntime buildRuntime() throws SQLException {
+        AppConfig config = AppConfig.load();
+        DatabaseInitializer initializer = new DatabaseInitializer(config.database());
+        initializer.initialize(config.machines());
 
-        // 2. Inserire i dati
-        InsertData.insertData(url, user, password);
-
-        // Avvia l'applicazione JavaFX
-        launch();
+        MachineReadingRepository repository = new JdbcMachineReadingRepository(config.database());
+        ModbusMachineClient modbusClient = new JlibModbusMachineClient(
+                config.modbusHost(),
+                config.modbusTimeout(),
+                config.modbusMapping()
+        );
+        MachineMonitoringService monitoringService = new MachineMonitoringService(
+                config.machines(),
+                modbusClient,
+                repository,
+                config.pollInterval(),
+                config.retryPolicy()
+        );
+        return new AppRuntime(config, repository, monitoringService);
     }
 }
