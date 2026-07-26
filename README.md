@@ -112,7 +112,17 @@ The default mapping expects:
 - coil offset `4`: alarm 1
 - coil offset `5`: alarm 2
 
-The repository does not include a simulator binary. Device compatibility must be confirmed against the real device or simulator register map.
+The repository includes a small no-dependency demo responder for local UI/database checks:
+
+```bash
+python3 tools/modbus_responder.py
+```
+
+By default it listens on `127.0.0.1:1502`, `127.0.0.1:1503`, and `127.0.0.1:1504`, sets each machine state coil to running, leaves both alarm coils off, and returns moving velocity/temperature values using the default register mapping above.
+
+When launching the JavaFX app on a Mac from an SMB-mounted `nespc` folder, `127.0.0.1` means the Mac. Run the responder on the Mac, or run an equivalent responder/device on `nespc` and set `HMI_MODBUS_HOST=192.168.178.45`.
+
+Device compatibility must be confirmed against the real device or simulator register map.
 
 ## Build, Test, And Run
 

@@ -38,6 +38,10 @@ build/
 .DS_Store
 ._*
 
+### Python helper cache ###
+__pycache__/
+*.py[cod]
+
 ### Local application configuration ###
 .env
 hmi-local.properties
